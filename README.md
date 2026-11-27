@@ -1,32 +1,75 @@
 # Weather App GUI
 
-A clean, responsive desktop weather app built with Tkinter and OpenWeatherMap.
+A responsive desktop weather application built with Python, Tkinter and the [OpenWeatherMap API](https://openweathermap.org/api).
+
+<p>
+  <img src="https://img.shields.io/badge/Python-3.10%2B-3776AB?style=flat-square&logo=python&logoColor=white" alt="Python 3.10+">
+  <img src="https://img.shields.io/badge/GUI-Tkinter-444444?style=flat-square" alt="Tkinter GUI">
+  <img src="https://img.shields.io/badge/API-OpenWeatherMap-orange?style=flat-square" alt="OpenWeatherMap API">
+</p>
 
 ## Features
 
-- Search by city, optionally including a country code such as `London,GB`.
+- Search for a city, optionally including a country code such as `London,GB`.
 - Switch between Celsius and Fahrenheit.
-- Graphite, Midnight and Light themes with a custom accent-colour picker.
-- Theme and accent preferences persist between launches.
-- Weather requests run in a background worker; the interface remains responsive
-  while the network is slow.
-- Stale results are ignored when a newer search has already started.
+- Choose Graphite, Midnight or Light themes.
+- Customize the accent colour.
+- Save theme and accent preferences between launches.
+- Run weather requests in a background worker to keep the interface responsive.
+- Ignore stale responses when a newer search has already started.
 
-## Setup
+## Requirements
+
+- Python 3.10+
+- Tkinter
+- An OpenWeatherMap API key
+
+Linux users may need to install their distribution's Tkinter package.
+
+## Quick start
+
+**Windows PowerShell**
 
 ```powershell
-python -m venv .venv
-.venv\Scripts\Activate.ps1
-pip install -r requirements.txt
+py -m venv .venv
+.\.venv\Scripts\Activate.ps1
+python -m pip install -r requirements.txt
 Copy-Item .env.example .env
 ```
 
-Put your OpenWeatherMap key in `.env`, then launch the app:
+**Linux / macOS**
 
-```powershell
+```bash
+python3 -m venv .venv
+source .venv/bin/activate
+python -m pip install -r requirements.txt
+cp .env.example .env
+```
+
+Add your OpenWeatherMap key to `.env`:
+
+```env
+WEATHER_API_KEY=your_api_key_here
+```
+
+Keep the real key private and out of version control.
+
+## Run
+
+```bash
 python weather_gui.py
 ```
 
-## Installation
+## Project structure
 
-Requires Python 3.10+, Tkinter and an OpenWeatherMap API key. Clone the repository, create a virtual environment, install `requirements.txt`, copy `.env.example` to `.env`, and set `WEATHER_API_KEY`. Launch with `python weather_gui.py`. Linux users may need to install their distribution's Tkinter package. See the [full installation guide](INSTALLATION.md).
+```text
+weather-app-gui/
+├── tests/
+├── .env.example
+├── requirements.txt
+└── weather_gui.py
+```
+
+## License
+
+See [LICENSE](LICENSE).
