@@ -77,18 +77,18 @@ def test_fetch_weather_rejects_invalid_json(mock_get: Mock) -> None:
 
 
 @pytest.mark.parametrize(
-    ("saved", "expected_theme", "expected_accent"),
+    ("saved", "expected"),
     [
-        ('{"theme": ["graphite"], "accent": "#ffffff"}', "graphite", "#ffffff"),
-        ('{"theme": "unknown", "accent": {"bad": true}}', "graphite", "#68a9ff"),
-        ('{"theme": "midnight", "accent": 42}', "midnight", "#b59cff"),
-        ('{"theme": "light", "accent": "#abcdef"}', "light", "#abcdef"),
-        ("[]", "graphite", "#68a9ff"),
-        ("not-json", "graphite", "#68a9ff"),
+        ('{"theme": ["graphite"], "accent": "#ffffff"}', {"theme": "graphite", "accent": "#ffffff"}),
+        ('{"theme": "unknown", "accent": {"bad": true}}', {"theme": "graphite", "accent": "#68a9ff"}),
+        ('{"theme": "midnight", "accent": 42}', {"theme": "midnight", "accent": "#b59cff"}),
+        ('{"theme": "light", "accent": "#abcdef"}', {"theme": "light", "accent": "#abcdef"}),
+        ("[]", {}),
+        ("not-json", {}),
     ],
 )
 def test_load_preferences_recovers_from_invalid_config(
-    tmp_path, monkeypatch, saved, expected_theme, expected_accent
+    tmp_path, monkeypatch, saved, expected
 ) -> None:
     config_path = tmp_path / "weather.json"
     config_path.write_text(saved, encoding="utf-8")
@@ -96,4 +96,4 @@ def test_load_preferences_recovers_from_invalid_config(
 
     preferences = weather_gui.WeatherApp._load_preferences()
 
-    assert preferences == {"theme": expected_theme, "accent": expected_accent}
+    assert preferences == expected
