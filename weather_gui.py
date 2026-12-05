@@ -132,6 +132,7 @@ def fetch_weather(city: str, api_key: str, units: str) -> dict[str, Any]:
             raise WeatherError("City not found. Try a city and country code, such as London,GB.") from error
         raise WeatherError(f"OpenWeatherMap returned an error ({error.response.status_code}).") from error
 
+
 class WeatherApp(tk.Tk):
     def __init__(self) -> None:
         super().__init__()
@@ -162,9 +163,18 @@ class WeatherApp(tk.Tk):
     def _load_preferences() -> dict[str, str]:
         try:
             data = json.loads(CONFIG_PATH.read_text(encoding="utf-8"))
-            return data if isinstance(data, dict) else {}
         except (OSError, json.JSONDecodeError):
             return {}
+        if not isinstance(data, dict):
+            return {}
+
+        theme = data.get("theme", "graphite")
+        if not isinstance(theme, str) or theme not in THEMES:
+            theme = "graphite"
+        accent = data.get("accent", THEMES[theme]["accent"])
+        if not isinstance(accent, str) or not re.fullmatch(r"#[0-9a-fA-F]{6}", accent):
+            accent = THEMES[theme]["accent"]
+        return {"theme": theme, "accent": accent}
 
     def _save_preferences(self) -> None:
         payload = json.dumps({"theme": self.theme_name, "accent": self.accent}, indent=2)
